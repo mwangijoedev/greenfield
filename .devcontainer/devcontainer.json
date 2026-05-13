@@ -1,0 +1,40 @@
+{
+  "name": "Laravel Development",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "php",
+  "workspaceFolder": "/var/www/html",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "composer install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "bradlc.vscode-tailwindcss",
+        "onecentlin.laravel-blade",
+        "ryannaddy.laravel-artisan",
+        "mikestead.dotenv"
+      ],
+      "settings": {
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "php.debug.executablePath": "/usr/local/bin/php"
+      }
+    }
+  },
+  "remoteUser": "root",
+  "containerEnv": {
+    "HOME": "/root"
+  },
+  "forwardPorts": [8080, 5173, 3306],
+  "portsAttributes": {
+    "8080": {
+      "label": "Nginx HTTP",
+      "onAutoForward": "openPreview"
+    },
+    "5173": {
+      "label": "Vite Dev Server"
+    },
+    "3306": {
+      "label": "MySQL"
+    }
+  }
+}
