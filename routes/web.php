@@ -12,6 +12,7 @@ use App\Livewire\ListCourses;
 
 
 Route::view('/', 'welcome')->name('home');
+Route::view('/', 'welcome')->name('dashboard');
 
 // --- ADMIN ROUTES ---
 // Protected by 'auth' AND our new 'view-admin' gate
