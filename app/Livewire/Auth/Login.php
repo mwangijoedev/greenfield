@@ -49,10 +49,6 @@ class Login extends Component
         if ($user->role === 'admin') {
             // Send admins to the course catalog
             $this->redirectIntended(default: route('courses.index', absolute: false), navigate: true);
-        } else {
-            // Send students to their registration portal
-            // Make sure this route name matches what you define in web.php
-            $this->redirectIntended(default: route('student.portal', absolute: false), navigate: true); 
         }
     }
 

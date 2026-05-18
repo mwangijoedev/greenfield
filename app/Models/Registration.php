@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Registration extends Model
 {
-    /** @use HasFactory<\Database\Factories\RegistrationFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -24,5 +23,4 @@ class Registration extends Model
     {
         return $this->belongsTo(Course::class);
     }
-
 }

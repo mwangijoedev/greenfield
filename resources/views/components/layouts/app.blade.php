@@ -1,75 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <title>{{ $title ?? 'Course Registration | Greenfield Institute' }}</title>
-    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ config('app.name', 'Greenfield Institute') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
-    </head>
-<body class="min-h-screen flex flex-col bg-green-50/40 font-sans antialiased text-green-950"> 
+    @livewireStyles
+</head>
+<body class="min-h-screen bg-gray-100 font-sans antialiased">
 
-    <nav class="bg-green-800 text-white shadow-md border-b border-green-700">
+    {{-- Top Navigation --}}
+    <nav class="bg-white border-b border-gray-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <flux:icon.academic-cap class="w-8 h-8 text-green-300" />
-                    <span class="font-bold text-xl tracking-tight">Greenfield Institute</span>
-                </div>
-                
-                <div class="hidden sm:flex space-x-4 items-center">
+            <div class="flex items-center justify-between h-16">
+
+                {{-- Brand --}}
+                <span class="text-xl font-bold text-gray-900 tracking-tight">
+                    Greenfield <span class="text-green-600">Institute</span>
+                </span>
+
+                {{-- Nav Links --}}
+                <div class="flex items-center gap-6 text-sm font-medium text-gray-600">
+
                     @can('view-admin')
-                        <a href="{{ route('courses.index') }}" wire:navigate class="px-4 py-2 rounded-md...">
-                            Course Catalog
+                        <a href="/admin/courses"
+                           class="hover:text-green-600 transition {{ request()->is('admin/*') ? 'text-green-600 font-semibold' : '' }}">
+                            Dashboard
                         </a>
-                        <div class="flex items-center gap-2 text-sm text-green-100">
-                            <flux:icon.user-circle class="w-5 h-5" />
-                            <span>Admin View</span>
-                        </div>
                     @else
-                        <a href="{{ route('student.portal') }}" wire:navigate class="px-4 py-2 rounded-md...">
-                            My Portal
+                        <a href="/courses"
+                           class="hover:text-green-600 transition {{ request()->is('courses*') ? 'text-green-600 font-semibold' : '' }}">
+                            Courses
                         </a>
-                        <div class="flex items-center gap-2 text-sm text-green-100">
-                            <flux:icon.academic-cap class="w-5 h-5" />
-                            <span>Student View</span>
-                        </div>
+                        <a href="/my-registrations"
+                           class="hover:text-green-600 transition {{ request()->is('my-registrations') ? 'text-green-600 font-semibold' : '' }}">
+                            My Registrations
+                        </a>
                     @endcan
+
+                    {{-- User + Logout --}}
+                    <div class="flex items-center gap-3 ml-4 pl-4 border-l border-gray-200">
+                        <span class="text-gray-400">{{ auth()->user()->name }}</span>
+                        <form method="POST" action="/logout">
+                            @csrf
+                            <button type="submit"
+                                    class="text-red-500 hover:text-red-700 transition">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                
-                <div class="flex sm:hidden">
-                    <button type="button" class="text-green-200 hover:text-white focus:outline-none">
-                        <flux:icon.bars-3 class="h-6 w-6" />
-                    </button>
-                </div>
+
             </div>
         </div>
     </nav>
 
-    <div id="app" class="flex flex-col flex-grow w-full">
-        @persist('main-navigation')
-            <livewire:sidebar-nav/>
-        @endpersist
-        {{-- Page Content Slot --}}
-        <main class="flex-grow w-full">
-            {{ $slot }}
-        </main>
-        
-    </div>
+    {{-- Page Content --}}
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {{ $slot }}
+    </main>
 
-    <footer class="bg-white border-t border-green-200 mt-auto shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p class="text-sm text-green-700 font-medium">
-                &copy; {{ date('Y') }} Greenfield Institute. All rights reserved.
-            </p>
-            <p class="text-sm text-green-500">
-                Course Registration MVP
-            </p>
-        </div>
-    </footer>
-
+    @livewireScripts
 </body>
 </html>
